@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact Us — VeVuild Technologies</title>
+  <meta name="description" content="Get in touch with VeVuild Technologies for business enquiries, partnerships, and project conversations.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:title" content="Contact Us — VeVuild Technologies">
+  <meta property="og:description" content="Get in touch with VeVuild Technologies for business enquiries, partnerships, and project conversations.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VeVuild Technologies">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Cpath d='M6 7l10 19L26 7h-4.4L16 17.8 10.4 7H6z' fill='%23FF7900'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Mukta:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <!-- [PLACEHOLDER: replace wordmark/SVG mark with official VeVuild logo file] -->
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <rect width="32" height="32" fill="#0a0a0a" stroke="#2a2a2a" stroke-width="1.5"/>
+          <path d="M6 7l10 19L26 7h-4.4L16 17.8 10.4 7H6z" fill="#FF7900"/>
+        </svg>
+        <span>VeVuild Technologies</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="products.html">Products &amp; Solutions</a>
+        <a href="industries.html">Industries</a>
+        <a href="about.html">About Us</a>
+        <a href="careers.html">Careers</a>
+        <a href="insights.html">Insights</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn nav-cta" href="contact.html">Contact</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" hidden>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="products.html">Products &amp; Solutions</a>
+      <a href="industries.html">Industries</a>
+      <a href="about.html">About Us</a>
+      <a href="careers.html">Careers</a>
+      <a href="insights.html">Insights</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="kicker">Contact Us</p>
+        <h1>Start a conversation with VeVuild Technologies.</h1>
+        <p class="page-lead">
+          Reach out to discuss custom software, AI automation, partnerships, or technology solutions for your organization.
+        </p>
+      </div>
+    </section>
+
+    <section class="sec-dark" aria-labelledby="enquiry-heading">
+      <div class="wrap contact-grid">
+        <div class="form-panel reveal">
+          <h2 id="enquiry-heading">Send an enquiry</h2>
+          <p class="form-intro">Share a few details below and our team will respond via email. Fields marked * are required.</p>
+
+          <form id="contact-form" novalidate>
+            <div class="err" id="sum" role="alert" aria-live="polite" tabindex="-1" hidden></div>
+            <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="form-grid">
+              <div class="form-cols">
+                <div class="f">
+                  <label class="lab" for="f-name">Name *</label>
+                  <input class="inp" id="f-name" name="name" type="text" autocomplete="name" aria-describedby="e-f-name" required>
+                  <p class="e" id="e-f-name" aria-live="polite"></p>
+                </div>
+
+                <div class="f">
+                  <label class="lab" for="f-email">Work Email *</label>
+                  <input class="inp" id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-f-email" required>
+                  <p class="e" id="e-f-email" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="form-cols">
+                <div class="f">
+                  <label class="lab" for="f-company">Company *</label>
+                  <input class="inp" id="f-company" name="company" type="text" autocomplete="organization" aria-describedby="e-f-company" required>
+                  <p class="e" id="e-f-company" aria-live="polite"></p>
+                </div>
+
+                <div class="f">
+                  <label class="lab" for="f-type">Enquiry Type *</label>
+                  <select class="inp" id="f-type" name="enquiryType" aria-describedby="e-f-type" required>
+                    <option value="">Select enquiry type</option>
+                    <option value="Business enquiry">Business enquiry</option>
+                    <option value="Partnership">Partnership</option>
+                    <option value="Careers">Careers</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <p class="e" id="e-f-type" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="f">
+                <label class="lab" for="f-msg">Message *</label>
+                <textarea class="inp" id="f-msg" name="message" aria-describedby="e-f-msg" required></textarea>
+                <p class="e" id="e-f-msg" aria-live="polite"></p>
+              </div>
+
+              <div>
+                <label class="chk">
+                  <input type="checkbox" id="f-consent" aria-describedby="e-f-consent" required>
+                  <i aria-hidden="true"></i>
+                  <span>I agree to VeVuild Technologies storing and using my enquiry details in line with the <a href="privacy.html">Privacy Policy</a>.</span>
+                </label>
+                <p class="e" id="e-f-consent" aria-live="polite"></p>
+              </div>
+
+              <div>
+                <button class="btn form-submit" id="contact-send" type="submit"><span>Send Enquiry</span></button>
+              </div>
+            </div>
+          </form>
+
+          <div class="done" id="contact-done" hidden tabindex="-1" aria-live="polite"></div>
+        </div>
+
+        <aside class="contact-aside reveal" aria-label="Direct contact channels">
+          <div class="contact-block">
+            <p class="kicker">Official Email</p>
+            <h3>General &amp; Press</h3>
+            <p>For official correspondence with VeVuild Technologies.</p>
+            <a class="contact-link" href="mailto:[PLACEHOLDER-EMAIL]">[PLACEHOLDER: official email]</a>
+          </div>
+
+          <div class="contact-block">
+            <p class="kicker">Business Enquiries</p>
+            <h3>Projects &amp; Enterprise Solutions</h3>
+            <p>Planning an AI deployment, custom platform, or system integration? Reach our solutions team directly.</p>
+            <a class="contact-link" href="mailto:[PLACEHOLDER-BUSINESS-EMAIL]">[PLACEHOLDER: business enquiries email]</a>
+            <p style="font-size: 15px;">[PLACEHOLDER: official phone / office address]</p>
+          </div>
+
+          <div class="contact-block">
+            <p class="kicker">Social Links</p>
+            <h3>Connect Online</h3>
+            <a class="contact-link" href="[PLACEHOLDER-LINKEDIN]" rel="noopener noreferrer">[PLACEHOLDER: LinkedIn URL]</a>
+            <a class="contact-link" href="[PLACEHOLDER-X-GITHUB]" rel="noopener noreferrer">[PLACEHOLDER: X / GitHub URL]</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">VeVuild Technologies</p>
+          <p class="footer-desc">Building intelligent software, AI-powered solutions, and scalable automation systems for businesses worldwide.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="products.html">Products &amp; Solutions</a></li>
+            <li><a href="industries.html">Industries</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul class="footer-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="insights.html">Insights</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Connect</h3>
+          <ul class="footer-list">
+            <li><a href="mailto:[PLACEHOLDER-EMAIL]">[PLACEHOLDER: official email]</a></li>
+            <li><a href="contact.html">[PLACEHOLDER: office address / phone]</a></li>
+            <li><a href="[PLACEHOLDER-LINKEDIN]" rel="noopener noreferrer">[PLACEHOLDER: LinkedIn]</a></li>
+            <li><a href="[PLACEHOLDER-X-GITHUB]" rel="noopener noreferrer">[PLACEHOLDER: X / GitHub]</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="footer-wordmark" aria-hidden="true">VeVuild</p>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 VeVuild Technologies</p>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="site.js" defer></script>
+</body>
+</html>
