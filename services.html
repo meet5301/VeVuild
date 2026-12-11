@@ -14,10 +14,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Mukta:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=21">
   <script>document.documentElement.classList.add('js');</script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 </head>
-<body>
+<body class="services-page logo-stage-page" data-logo="react">
   <a class="skip" href="#main">Skip to main content</a>
 
   <header class="site-header">
@@ -63,29 +64,34 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
-      <div class="wrap">
+    <canvas id="svc-bg-canvas" aria-hidden="true"></canvas>
+    <div class="svc-bg-vignette" aria-hidden="true"></div>
+
+    <section class="page-hero svc-hero">
+      <div class="wrap svc-hero-inner">
         <p class="kicker">Services</p>
         <h1>Intelligent software and systems built for business impact.</h1>
         <p class="page-lead">
           Six core engineering disciplines designed to help organizations automate operations, launch digital products, and modernize infrastructure.
         </p>
 
-        <nav class="anchor-nav" aria-label="Service sections">
-          <a class="cap-chip" href="#ai-ml">01 AI &amp; Machine Learning</a>
-          <a class="cap-chip" href="#ai-automation">02 AI Automation</a>
-          <a class="cap-chip" href="#custom-software">03 Custom Software</a>
-          <a class="cap-chip" href="#web-mobile">04 Web &amp; Mobile Apps</a>
-          <a class="cap-chip" href="#api-integration">05 API &amp; System Integration</a>
-          <a class="cap-chip" href="#cloud-solutions">06 Cloud &amp; Technology</a>
+        <nav class="anchor-nav svc-rail" aria-label="Service sections">
+          <a class="cap-chip is-active" href="#ai-ml" data-target="ai-ml">01 AI &amp; Machine Learning</a>
+          <a class="cap-chip" href="#ai-automation" data-target="ai-automation">02 AI Automation</a>
+          <a class="cap-chip" href="#custom-software" data-target="custom-software">03 Custom Software</a>
+          <a class="cap-chip" href="#web-mobile" data-target="web-mobile">04 Web &amp; Mobile Apps</a>
+          <a class="cap-chip" href="#api-integration" data-target="api-integration">05 API &amp; System Integration</a>
+          <a class="cap-chip" href="#cloud-solutions" data-target="cloud-solutions">06 Cloud &amp; Technology</a>
         </nav>
       </div>
     </section>
 
-    <section class="sec-dark" aria-label="Service capabilities">
+    <section class="sec-dark svc-showcase" aria-label="Service capabilities">
+      <div class="svc-progress-track" aria-hidden="true"><span class="svc-progress-fill" id="svc-progress-fill"></span></div>
       <div class="wrap service-list">
-        <article class="service-block reveal" id="ai-ml">
-          <div>
+        <article class="service-block svc-card reveal" id="ai-ml" data-num="01">
+          <span class="svc-num" aria-hidden="true">01</span>
+          <div class="svc-head">
             <p class="kicker">01 / Intelligence</p>
             <h2>AI &amp; Machine Learning Solutions</h2>
             <p class="service-outcome">Turn operational data into reliable predictions, search, and decision support.</p>
@@ -98,8 +104,9 @@
           </ul>
         </article>
 
-        <article class="service-block reveal" id="ai-automation">
-          <div>
+        <article class="service-block svc-card reveal" id="ai-automation" data-num="02">
+          <span class="svc-num" aria-hidden="true">02</span>
+          <div class="svc-head">
             <p class="kicker">02 / Automation</p>
             <h2>AI Automation</h2>
             <p class="service-outcome">Replace repetitive manual triage with auditable, automated workflows.</p>
@@ -112,8 +119,9 @@
           </ul>
         </article>
 
-        <article class="service-block reveal" id="custom-software">
-          <div>
+        <article class="service-block svc-card reveal" id="custom-software" data-num="03">
+          <span class="svc-num" aria-hidden="true">03</span>
+          <div class="svc-head">
             <p class="kicker">03 / Core Systems</p>
             <h2>Custom Software Development</h2>
             <p class="service-outcome">Purpose-built applications engineered cleanly around your business logic.</p>
@@ -126,8 +134,9 @@
           </ul>
         </article>
 
-        <article class="service-block reveal" id="web-mobile">
-          <div>
+        <article class="service-block svc-card reveal" id="web-mobile" data-num="04">
+          <span class="svc-num" aria-hidden="true">04</span>
+          <div class="svc-head">
             <p class="kicker">04 / Digital Products</p>
             <h2>Web &amp; Mobile Application Development</h2>
             <p class="service-outcome">Fast, accessible interfaces built for customers and distributed teams.</p>
@@ -140,8 +149,9 @@
           </ul>
         </article>
 
-        <article class="service-block reveal" id="api-integration">
-          <div>
+        <article class="service-block svc-card reveal" id="api-integration" data-num="05">
+          <span class="svc-num" aria-hidden="true">05</span>
+          <div class="svc-head">
             <p class="kicker">05 / Connectivity</p>
             <h2>API &amp; System Integration</h2>
             <p class="service-outcome">Connect fragmented tools, ERPs, and databases into one coherent flow.</p>
@@ -154,8 +164,9 @@
           </ul>
         </article>
 
-        <article class="service-block reveal" id="cloud-solutions">
-          <div>
+        <article class="service-block svc-card reveal" id="cloud-solutions" data-num="06">
+          <span class="svc-num" aria-hidden="true">06</span>
+          <div class="svc-head">
             <p class="kicker">06 / Infrastructure</p>
             <h2>Cloud &amp; Technology Solutions</h2>
             <p class="service-outcome">Resilient cloud foundations engineered for security, uptime, and growth.</p>
@@ -233,6 +244,7 @@
     </div>
   </footer>
 
-  <script src="site.js" defer></script>
+  <script src="site.js?v=19" defer></script>
+  <script type="module" src="logo-stage.js?v=8"></script>
 </body>
 </html>

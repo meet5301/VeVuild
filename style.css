@@ -1399,6 +1399,254 @@ input[type="file"].inp {
   margin-bottom: 16px;
 }
 
+/* ---------------- Shared Sticky 3D Point-Cloud Logo Stage Across Core Pages ---------------- */
+body.logo-stage-page {
+  background: #000000;
+}
+.logo-stage-page main {
+  position: relative;
+}
+.logo-stage-page .site-header,
+.logo-stage-page .site-footer {
+  position: relative;
+  z-index: 10;
+}
+#svc-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.svc-bg-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 52%, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, .58) 100%);
+}
+.logo-stage-page .page-hero,
+.logo-stage-page .article-hero,
+.logo-stage-page .not-found {
+  position: relative;
+  z-index: 2;
+  background: rgba(4, 4, 7, .14);
+  background-image: none;
+  border-color: rgba(255, 255, 255, .08);
+  color: var(--paper);
+}
+.logo-stage-page .sec-dark,
+.logo-stage-page .sec-surface,
+.logo-stage-page .sec-light {
+  position: relative;
+  z-index: 2;
+  background: rgba(5, 5, 8, .28);
+  background-image: none;
+  border-color: rgba(255, 255, 255, .08);
+  color: var(--paper);
+}
+.logo-stage-page .sec-light p {
+  color: var(--silver) !important;
+}
+.logo-stage-page .sec-surface,
+.logo-stage-page .sec-light {
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.logo-stage-page .page-hero {
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  padding: clamp(64px, 10vh, 112px) 0 clamp(48px, 7vh, 80px);
+}
+.logo-stage-page .page-hero .wrap,
+.logo-stage-page .sec-head,
+.logo-stage-page .intro-grid {
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .98);
+}
+.logo-stage-page .page-hero h1 {
+  animation: svcFadeUp .55s var(--ease) both;
+}
+.logo-stage-page .page-hero .page-lead {
+  animation: svcFadeUp .65s var(--ease) .06s both;
+}
+
+/* Clean matte dark translucent cards across all inner pages */
+.logo-stage-page .product-card,
+.logo-stage-page .industry-card,
+.logo-stage-page .panel,
+.logo-stage-page .value-card,
+.logo-stage-page .process-step,
+.logo-stage-page .role-card,
+.logo-stage-page .article-card,
+.logo-stage-page .form-panel,
+.logo-stage-page .legal-toc,
+.logo-stage-page .contact-card,
+.logo-stage-page .chip-link {
+  background: rgba(12, 12, 16, .84);
+  border-color: rgba(255, 255, 255, .10);
+  backdrop-filter: blur(8px);
+  color: var(--paper);
+  transition: transform .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease);
+}
+.logo-stage-page .legal-body,
+.logo-stage-page .article-body,
+.logo-stage-page .intro-body,
+.logo-stage-page .page-hero .wrap,
+.logo-stage-page .sec-head {
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 1), 0 0 12px rgba(0, 0, 0, .95);
+}
+.logo-stage-page .product-card p,
+.logo-stage-page .industry-card p,
+.logo-stage-page .panel p,
+.logo-stage-page .value-card p,
+.logo-stage-page .process-step p,
+.logo-stage-page .role-card p,
+.logo-stage-page .article-card p,
+.logo-stage-page .feature-list li,
+.logo-stage-page .intro-body p {
+  color: var(--silver);
+}
+.logo-stage-page .product-card:hover,
+.logo-stage-page .industry-card:hover,
+.logo-stage-page .panel:hover,
+.logo-stage-page .value-card:hover,
+.logo-stage-page .process-step:hover,
+.logo-stage-page .role-card:hover,
+.logo-stage-page .article-card:hover,
+.logo-stage-page .chip-link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 121, 0, .42);
+  background: rgba(16, 16, 21, .90);
+}
+.logo-stage-page .filter-btn {
+  background: rgba(12, 12, 16, .78);
+  border-color: rgba(255, 255, 255, .14);
+  color: var(--silver);
+}
+.logo-stage-page .filter-btn[aria-pressed="true"] {
+  background: rgba(255, 121, 0, .18);
+  border-color: var(--hot);
+  color: #ffffff;
+}
+
+.services-page .svc-hero {
+  position: relative;
+  z-index: 2;
+  background: rgba(4, 4, 7, .14);
+  background-image: none;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  padding: clamp(64px, 10vh, 112px) 0 clamp(48px, 7vh, 80px);
+}
+.svc-hero-inner {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .98);
+}
+.services-page .svc-hero h1 {
+  animation: svcFadeUp .55s var(--ease) both;
+}
+.services-page .svc-hero .page-lead {
+  animation: svcFadeUp .65s var(--ease) .06s both;
+}
+.services-page .svc-rail {
+  margin-top: 28px;
+  gap: 8px;
+}
+.services-page .svc-rail .cap-chip {
+  position: relative;
+  background: rgba(12, 12, 16, .78);
+  border: 1px solid rgba(255, 255, 255, .12);
+  transition: border-color .22s var(--ease), background .22s var(--ease);
+}
+.services-page .svc-rail .cap-chip:hover {
+  border-color: rgba(255, 121, 0, .55);
+}
+.services-page .svc-rail .cap-chip.is-active {
+  background: rgba(255, 121, 0, .14);
+  border-color: var(--hot);
+  color: #ffffff;
+}
+
+.services-page .svc-showcase {
+  position: relative;
+  z-index: 2;
+  background: rgba(5, 5, 8, .28);
+  padding: clamp(28px, 5vh, 56px) 0 clamp(56px, 8vh, 96px);
+}
+.svc-progress-track {
+  display: none;
+}
+
+.services-page .service-list {
+  display: grid;
+  gap: 0;
+}
+.services-page .svc-card {
+  position: relative;
+  padding: clamp(48px, 7vh, 84px) 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  gap: clamp(24px, 3.5vw, 48px) clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+.services-page .svc-card:last-child {
+  border-bottom: 0;
+}
+.services-page .svc-num {
+  display: none;
+}
+.services-page .svc-head {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .98);
+}
+.services-page .svc-card .cap-list {
+  position: relative;
+  z-index: 2;
+  gap: 12px;
+}
+
+.services-page .cap-list li {
+  position: relative;
+  padding: 15px 18px;
+  background: rgba(12, 12, 16, .84);
+  border: 1px solid rgba(255, 255, 255, .10);
+  backdrop-filter: blur(8px);
+  transition: transform .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease), opacity .45s var(--ease);
+}
+.js .services-page .svc-card:not(.is-visible) .cap-list li {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.js .services-page .svc-card.is-visible .cap-list li {
+  opacity: 1;
+  transform: translateY(0);
+}
+.js .services-page .svc-card.is-visible .cap-list li:nth-child(1) { transition-delay: .04s; }
+.js .services-page .svc-card.is-visible .cap-list li:nth-child(2) { transition-delay: .08s; }
+.js .services-page .svc-card.is-visible .cap-list li:nth-child(3) { transition-delay: .12s; }
+.js .services-page .svc-card.is-visible .cap-list li:nth-child(4) { transition-delay: .16s; }
+
+.services-page .cap-list li:hover {
+  transform: translateX(4px);
+  border-color: rgba(255, 121, 0, .45);
+  background: rgba(16, 16, 21, .90);
+}
+
+.logo-stage-page .cta-band {
+  position: relative;
+  z-index: 2;
+  background: rgba(8, 8, 12, .82);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255, 255, 255, .10);
+}
+
+@keyframes svcFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
 /* ---------------- Responsive Breakpoints ---------------- */
 @media (max-width: 1080px) {
   .nav-links { display: none; }
@@ -1464,6 +1712,9 @@ input[type="file"].inp {
   }
   .gl .beat h2 { font-size: clamp(36px, 10.5vw, 56px); }
   .gl .scan-tag { display: none; }
+  .services-page .svc-card:nth-child(even) .svc-head,
+  .services-page .svc-card:nth-child(even) .cap-list { order: 0; }
+  .services-page .svc-num { font-size: 64px; }
 }
 
 @media (max-width: 440px) {
@@ -1480,4 +1731,6 @@ input[type="file"].inp {
   }
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; }
+  .js .services-page .svc-card .cap-list li { opacity: 1; transform: none; }
+  .services-page .svc-card::before, .services-page .svc-card::after { display: none; }
 }
