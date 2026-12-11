@@ -386,15 +386,13 @@ img, svg { display: block; max-width: 100%; }
 }
 
 /* WebGL active pinned stage */
-.gl .flight { height: 480svh; }
+.gl .flight { height: 700svh; background: #000000; }
 .gl .stage {
   position: sticky;
   top: var(--header-h);
   height: calc(100svh - var(--header-h));
-}
-.gl .stage.white {
-  background: var(--paper);
-  color: var(--ink);
+  background: #000000;
+  color: var(--paper);
 }
 .gl #cloud {
   display: block;
@@ -412,39 +410,75 @@ img, svg { display: block; max-width: 100%; }
 .gl .beat {
   position: absolute;
   z-index: 3;
+  color: var(--paper);
 }
 .gl .b0 {
   inset: 0;
   min-height: 0;
   z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(24px, 5vh, 64px) var(--g);
 }
 .gl .b0-inner {
-  background: linear-gradient(90deg, rgba(10, 10, 10, .86) 0%, rgba(10, 10, 10, .62) 72%, rgba(10, 10, 10, 0) 100%);
-  padding: 20px 28px 20px 0;
+  width: min(680px, 54vw);
+  max-width: 680px;
+  padding: 24px 28px 24px 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .82) 0%, rgba(0, 0, 0, .42) 62%, rgba(0, 0, 0, 0) 100%);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .95), 0 0 10px rgba(0, 0, 0, .85);
+}
+.gl .b0 h1 {
+  font-size: clamp(42px, 6.0vw, 94px);
+}
+.gl .b0 h1 i {
+  font-style: italic;
+  color: var(--hot);
+}
+.gl .b0-lead {
+  margin-top: 16px;
+  font-size: clamp(16px, 1.3vw, 20px);
+}
+.gl .b0-actions {
+  margin-top: 22px;
+}
+.gl .b0-chips {
+  margin-top: 22px;
+}
+.gl .cap-chip {
+  min-height: 38px;
+  padding: 5px 12px;
+  font-size: 13px;
 }
 .gl .b1, .gl .b2, .gl .b3 {
   border-top: 0;
   background: none;
-  display: block;
+  color: var(--paper);
+  display: flex;
+  align-items: center;
   opacity: 0;
   padding: 0 var(--g);
-  width: min(500px + var(--g), 48vw);
-  left: 0;
-  bottom: clamp(48px, 10svh, 110px);
+  width: min(640px + var(--g), 54vw);
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
 }
 .gl .b1::after, .gl .b2::after, .gl .b3::after { display: none; }
-.gl .b2 {
-  bottom: auto;
-  top: clamp(48px, 10svh, 110px);
-  width: min(520px + var(--g), 50vw);
+.gl .beat-copy {
+  max-width: 100%;
+  padding: 20px 24px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .66) 0%, rgba(0, 0, 0, .28) 62%, rgba(0, 0, 0, 0) 100%);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .95), 0 0 10px rgba(0, 0, 0, .85);
 }
-.gl .b3 {
-  bottom: auto;
-  top: clamp(48px, 10svh, 110px);
-  left: auto;
-  right: 0;
-  width: min(520px + var(--g), 48vw);
+.gl .beat h2 {
+  font-size: clamp(44px, 6.6vw, 102px);
 }
+.gl .b1 p, .gl .b2 p, .gl .b3 p { color: var(--silver); }
+.gl .beat.is-left { left: 0; right: auto; }
+.gl .beat.is-right { left: auto; right: 0; }
+.gl .b1 { left: auto; right: 0; }
+.gl .b2 { left: 0; right: auto; }
+.gl .b3 { left: auto; right: 0; }
 .gl .scan-tag {
   display: inline-flex;
   align-items: center;
@@ -468,7 +502,6 @@ img, svg { display: block; max-width: 100%; }
   height: 7px;
   background: var(--hot);
 }
-.gl .white .scan-tag { opacity: 0; }
 
 /* ---------------- Home & Shared Sections ---------------- */
 .sec-dark {
@@ -1406,15 +1439,30 @@ input[type="file"].inp {
   .b0-actions { margin-top: 20px; }
   .b0-chips { margin-top: 20px; }
   .cap-chip { font-size: 13px; padding: 6px 11px; }
-  .gl .b0-inner { padding: 14px 0; background: linear-gradient(180deg, rgba(10, 10, 10, .86) 0%, rgba(10, 10, 10, .65) 85%, rgba(10, 10, 10, 0) 100%); }
+  .gl .b0 {
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 20px var(--g) 36px;
+  }
+  .gl .b0-inner {
+    width: 100%;
+    max-width: none;
+    padding: 16px 0;
+    background: linear-gradient(0deg, rgba(0, 0, 0, .90) 0%, rgba(0, 0, 0, .72) 78%, rgba(0, 0, 0, 0) 100%);
+  }
+  .gl .b0 h1 { font-size: clamp(32px, 9.2vw, 48px); }
+  .gl .b0-lead { font-size: 16px; margin-top: 10px; }
+  .gl .b0-actions { margin-top: 16px; }
+  .gl .b0-chips { margin-top: 14px; }
   .gl .b1, .gl .b2, .gl .b3 {
+    display: block;
     width: 100%;
     top: auto;
-    bottom: 8svh;
+    bottom: 6svh;
     left: 0;
     right: auto;
   }
-  .gl .beat h2 { font-size: clamp(38px, 11vw, 58px); }
+  .gl .beat h2 { font-size: clamp(36px, 10.5vw, 56px); }
   .gl .scan-tag { display: none; }
 }
 
