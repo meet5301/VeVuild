@@ -1,5 +1,3 @@
-/* VeVuild Technologies — Sticky Subtle 3D Point-Cloud V-Arrow Logo Backdrop (All Non-Home Pages) */
-
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -20,7 +18,6 @@ function mulberry32(seed) {
   };
 }
 
-/* Ray-casting point-in-polygon helper for exact sharp bevel shapes */
 function pointInPoly(x, y, poly) {
   let inside = false;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
@@ -32,7 +29,6 @@ function pointInPoly(x, y, poly) {
   return inside;
 }
 
-/* Shortest distance from point (px, py) to polygon boundary segments */
 function distToPoly(px, py, poly) {
   let minD2 = Infinity;
   let bestU = 0;
@@ -53,7 +49,6 @@ function distToPoly(px, py, poly) {
   return { dist: Math.sqrt(minD2), u: bestU };
 }
 
-/* ---------------- 1. Exact Geometric Builder for Uploaded VeVuild V-Arrow Logo ---------------- */
 function buildVevuildLogoData(small) {
   const rng = mulberry32(20261212);
   const surfTarget = small ? 28000 : 48000;
@@ -62,9 +57,9 @@ function buildVevuildLogoData(small) {
 
   const pos = new Float32Array(maxTotal * 3);
   const nrm = new Float32Array(maxTotal * 3);
-  // dat = [kind (0=chrome silver bevel surface, 1=crisp rim edge), intensity, rand]
+
   const dat = new Float32Array(maxTotal * 3);
-  // aux = [loopIdx (0=outer, 1=inner groove), perimeter u (0..1), bevelHeight]
+
   const aux = new Float32Array(maxTotal * 3);
   let count = 0;
 
@@ -78,34 +73,29 @@ function buildVevuildLogoData(small) {
     count++;
   };
 
-  // Exact V-Arrow Outer Contour (9 vertices clockwise, matching reference PNG measurements)
   const OUTER = [
-    [-22.0,  12.6], // 0: Top-left outer bar corner
-    [ -8.8,  12.6], // 1: Top-left inner shoulder
-    [ -0.2,  -4.4], // 2: Inner V bottom crotch
-    [  9.2,  13.2], // 3: Inner neck below arrowhead
-    [  5.4,  15.6], // 4: Arrowhead left barb tip
-    [ 22.0,  22.0], // 5: Arrowhead top-right peak
-    [ 20.4,   8.8], // 6: Arrowhead bottom-right barb tip
-    [ 16.7,  11.0], // 7: Arrowhead lower right neck
-    [ -0.2, -22.0]  // 8: Bottom V apex
+    [-22.0,  12.6],
+    [ -8.8,  12.6],
+    [ -0.2,  -4.4],
+    [  9.2,  13.2],
+    [  5.4,  15.6],
+    [ 22.0,  22.0],
+    [ 20.4,   8.8],
+    [ 16.7,  11.0],
+    [ -0.2, -22.0]
   ];
 
-  // Exact Inner Hollow V-Groove Channel Cutout (8 vertices clockwise along the V-groove, never crossing the center V)
   const GROOVE = [
-    [-16.4,   9.8], // 0: Left arm top-outer channel end
-    [-11.0,   9.8], // 1: Left arm top-inner channel end
-    [ -0.2,  -9.0], // 2: Inner apex of V-groove
-    [ 11.4,  13.4], // 3: Arrowhead left interior corner
-    [ 17.8,  17.8], // 4: Arrowhead interior pointed pocket tip
-    [ 16.0,  11.6], // 5: Arrowhead right interior corner
-    [ 14.8,  10.8], // 6: Right arm outer groove shoulder
-    [ -0.2, -16.0]  // 7: Outer bottom apex of V-groove
+    [-16.4,   9.8],
+    [-11.0,   9.8],
+    [ -0.2,  -9.0],
+    [ 11.4,  13.4],
+    [ 17.8,  17.8],
+    [ 16.0,  11.6],
+    [ 14.8,  10.8],
+    [ -0.2, -16.0]
   ];
 
-  // Double-rim metallic frame around center groove:
-  // Any point inside OUTER and NOT inside GROOVE belongs to the metallic V-Arrow body!
-  // Compute bevel distance from the nearest wall of OUTER or GROOVE to give authentic 3D chrome bevel crest!
   let addedSurf = 0, tries = 0;
   while (addedSurf < surfTarget && tries < surfTarget * 18) {
     tries++;
@@ -120,7 +110,6 @@ function buildVevuildLogoData(small) {
     const isOuterWall = dOut.dist <= dGrv.dist;
     const isBevelCrest = minDist < 0.72;
 
-    // Extruded 3D bevel tent height (front/back symmetry + crisp chamfered chrome crest)
     const bevelZ = clamp(minDist * 1.15, 0.15, 2.4);
     const zSign = rng() > 0.35 ? 1 : -1;
     const z = zSign * (bevelZ + (rng() - 0.5) * 0.25);
@@ -128,12 +117,10 @@ function buildVevuildLogoData(small) {
     const loopIdx = isOuterWall ? 0 : 1;
     const uArc = isOuterWall ? dOut.u : dGrv.u;
 
-    // Slight specular variation: outer rim slightly brighter silver-white, inner groove rim carries faint warm tint
     addPt(x, y, z, 0, 0, zSign, isBevelCrest ? 1 : 0, it, loopIdx, uArc, bevelZ / 2.4);
     addedSurf++;
   }
 
-  // Dense razor-crisp pinpoint edge outlines along BOTH OUTER and GROOVE polygons
   const sampleEdgeLoop = (poly, ptsTotal, loopIdx, kindVal) => {
     let totalLen = 0;
     const segLens = poly.map((p, i) => {
@@ -172,7 +159,6 @@ function buildVevuildLogoData(small) {
   };
 }
 
-/* ---------------- 2. Main Sticky Backdrop Initializer ---------------- */
 if (typeof document !== 'undefined') {
   initLogoStage().catch((err) => console.error('Logo stage init error:', err));
 }
@@ -228,7 +214,6 @@ async function initLogoStage() {
       vec3 p=position;
       vec3 n=normalize(nrm+vec3(.0001));
 
-      // Soft clean fade-in on load
       float introVis=1.;
       if(intro<.999){
         float tp=smoothstep(r*.20,r*.20+.80,intro);
@@ -236,13 +221,11 @@ async function initLogoStage() {
         introVis=tp;
       }
 
-      // Calm breathing wave rippling cleanly upward through the V-Arrow bevel
       float shimmer=reduced>.5?1.:(1.+.045*sin(time*1.3+r*62.8));
       float wave=reduced>.5?0.:sin(p.y*.16-time*1.9)*.22*(1.+clamp(abs(scrollVel)*.35,0.,.6));
       p.z+=wave;
       p+=n*(wave*.35);
 
-      // Luminous silver-orange energy trace sweeping smoothly up both V-Arrow loops
       float flow=0.;
       if(reduced<.5){
         float spd=.18+clamp(abs(scrollVel)*.18,0.,.32);
@@ -381,7 +364,7 @@ async function initLogoStage() {
       group.rotation.set(0, 0, 0);
       group.position.y = 0;
     } else {
-      // Graceful slow 3D volumetric float & tilt keeping clean V-Arrow silhouette
+
       pts.rotation.y = Math.sin(time * 0.30 + p * 1.0) * 0.26;
       pts.rotation.x = Math.cos(time * 0.24 + p * 0.5) * 0.14;
       pts.rotation.z = Math.sin(time * 0.18) * 0.04;
@@ -392,7 +375,7 @@ async function initLogoStage() {
 
     const asp = w / h;
     const isPort = asp < .85;
-    // Larger balanced sticky scale (~87% height) with zero header/viewport cutoff
+
     const D = isPort ? 142 * Math.max(1, .56 / asp) : 114 * Math.max(1, 1.48 / asp);
     U.camDist.value = D;
     cam.position.set(0, 0, D);

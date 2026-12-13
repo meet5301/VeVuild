@@ -1,6 +1,4 @@
-/* VeVuild Technologies — Global Stylesheet
-   1. Brand tokens & reset   2. Header & mobile navigation   3. Hero & WebGL scroll stage
-   4. Home & shared sections   5. Footer & responsive rules */
+
 
 :root {
   --ink: #0a0a0a;
@@ -62,7 +60,6 @@ img, svg { display: block; max-width: 100%; }
 ::selection { background: var(--hot); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; }
 
-/* Skip link */
 .skip {
   position: absolute;
   left: -9999px;
@@ -79,7 +76,6 @@ img, svg { display: block; max-width: 100%; }
 }
 .skip:focus { left: 12px; }
 
-/* Container */
 .wrap {
   width: 100%;
   max-width: calc(var(--maxw) + 2 * var(--g));
@@ -87,7 +83,6 @@ img, svg { display: block; max-width: 100%; }
   padding-inline: var(--g);
 }
 
-/* Buttons — black text on electric orange for WCAG contrast */
 .btn,
 .btn-sec,
 .btn-dark {
@@ -129,7 +124,6 @@ img, svg { display: block; max-width: 100%; }
 }
 .btn-dark:hover { background: var(--ink3); }
 
-/* Eyebrow / Kicker */
 .kicker {
   font: 700 13px/1.2 var(--disp);
   letter-spacing: .12em;
@@ -146,7 +140,6 @@ img, svg { display: block; max-width: 100%; }
   margin-top: 16px;
 }
 
-/* ---------------- Sticky Global Header ---------------- */
 .site-header {
   position: sticky;
   top: 0;
@@ -255,7 +248,6 @@ img, svg { display: block; max-width: 100%; }
 .mobile-drawer a:last-child { border-bottom: 0; }
 .mobile-drawer a[aria-current="page"] { color: var(--hot); font-weight: 700; }
 
-/* ---------------- Hero & Scroll-Driven Point Cloud ---------------- */
 .flight {
   position: relative;
   background: var(--ink);
@@ -268,7 +260,6 @@ img, svg { display: block; max-width: 100%; }
   transition: background .65s var(--ease), color .5s var(--ease);
 }
 
-/* Static CSS fallback visual when WebGL is unavailable or reduced-motion is set */
 .hero-fallback {
   position: absolute;
   inset: 0;
@@ -356,7 +347,6 @@ img, svg { display: block; max-width: 100%; }
   background: var(--ink2);
 }
 
-/* Non-GL stacked beats fallback */
 .b1, .b2, .b3 {
   position: relative;
   background: var(--paper);
@@ -385,7 +375,6 @@ img, svg { display: block; max-width: 100%; }
   display: none;
 }
 
-/* WebGL active pinned stage */
 .gl .flight { height: 700svh; background: #000000; }
 .gl .stage {
   position: sticky;
@@ -503,7 +492,6 @@ img, svg { display: block; max-width: 100%; }
   background: var(--hot);
 }
 
-/* ---------------- Home & Shared Sections ---------------- */
 .sec-dark {
   background: var(--ink);
   color: var(--paper);
@@ -544,7 +532,6 @@ img, svg { display: block; max-width: 100%; }
 }
 .sec-light .sec-head p { color: var(--ink-muted); }
 
-/* Intro split */
 .intro-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
@@ -558,7 +545,6 @@ img, svg { display: block; max-width: 100%; }
   color: var(--silver);
 }
 
-/* Cards Grid */
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -604,7 +590,6 @@ a.card:hover .card-arrow { color: var(--hot); transform: translateX(4px); }
   transition: color .2s, transform .2s var(--ease);
 }
 
-/* Light card grid variant */
 .cards-grid.light {
   background: #d8dce2;
   border-color: #d8dce2;
@@ -617,7 +602,6 @@ a.card:hover .card-arrow { color: var(--hot); transform: translateX(4px); }
 .cards-grid.light .card p { color: var(--ink-muted); }
 .cards-grid.light .card-arrow { color: var(--ink); }
 
-/* Why VeVuild prominent dark band */
 .why-band {
   background: var(--ink);
   color: var(--paper);
@@ -651,7 +635,6 @@ a.card:hover .card-arrow { color: var(--hot); transform: translateX(4px); }
   color: var(--silver);
 }
 
-/* Industry Chips */
 .chips-row {
   display: flex;
   flex-wrap: wrap;
@@ -687,7 +670,6 @@ a.card:hover .card-arrow { color: var(--hot); transform: translateX(4px); }
   color: var(--ink);
 }
 
-/* Closing CTA Band */
 .cta-band {
   background: var(--ink2);
   color: var(--paper);
@@ -711,7 +693,6 @@ a.card:hover .card-arrow { color: var(--hot); transform: translateX(4px); }
   max-width: 34em;
 }
 
-/* Scroll reveal utility */
 .js .reveal {
   opacity: 0;
   transform: translateY(18px);
@@ -722,7 +703,6 @@ a.card:hover .card-arrow { color: var(--hot); transform: translateX(4px); }
   transform: none;
 }
 
-/* ---------------- Global Footer ---------------- */
 .site-footer {
   background: var(--ink);
   color: var(--silver);
@@ -803,7 +783,6 @@ a.card:hover .card-arrow { color: var(--hot); transform: translateX(4px); }
   gap: 20px;
 }
 
-/* ---------------- Inner Pages & Shared Layouts ---------------- */
 .page-hero {
   position: relative;
   background: var(--ink);
@@ -856,7 +835,6 @@ a.card:hover .card-arrow { color: var(--hot); transform: translateX(4px); }
 }
 .sec-light .panel p { color: var(--ink-muted); }
 
-/* Services blocks */
 .service-list {
   display: grid;
   gap: 0;
@@ -905,7 +883,6 @@ a.card:hover .card-arrow { color: var(--hot); transform: translateX(4px); }
   background: var(--hot);
 }
 
-/* Values & Process Grids */
 .values-grid,
 .process-grid {
   display: grid;
@@ -927,7 +904,6 @@ a.card:hover .card-arrow { color: var(--hot); transform: translateX(4px); }
 .value-card p,
 .process-step p { font-size: 16px; color: var(--silver); }
 
-/* Products Showcase */
 .products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -968,7 +944,6 @@ a.card:hover .card-arrow { color: var(--hot); transform: translateX(4px); }
   font-weight: 700;
 }
 
-/* Industries Showcase */
 .industries-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -985,7 +960,6 @@ a.card:hover .card-arrow { color: var(--hot); transform: translateX(4px); }
 .industry-card h2 { font-size: 22px; }
 .industry-card p { font-size: 16px; color: var(--silver); }
 
-/* Careers & Filter Bar */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1073,7 +1047,6 @@ a.card:hover .card-arrow { color: var(--hot); transform: translateX(4px); }
   gap: 4px;
 }
 
-/* Insights & Article Reader */
 .articles-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1125,7 +1098,6 @@ a.card:hover .card-arrow { color: var(--hot); transform: translateX(4px); }
   margin-top: 14px;
 }
 
-/* ---------------- Forms (template validation & confirmation pattern) ---------------- */
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr);
@@ -1325,7 +1297,6 @@ input[type="file"].inp {
 }
 .contact-link:hover { text-decoration: underline; }
 
-/* ---------------- Legal Pages (Shared Reading Template) ---------------- */
 .legal-layout {
   display: grid;
   grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
@@ -1385,7 +1356,6 @@ input[type="file"].inp {
   color: var(--silver);
 }
 
-/* ---------------- 404 Page ---------------- */
 .not-found {
   min-height: calc(100svh - var(--header-h) - 240px);
   display: flex;
@@ -1399,7 +1369,6 @@ input[type="file"].inp {
   margin-bottom: 16px;
 }
 
-/* ---------------- Shared Sticky 3D Point-Cloud Logo Stage Across Core Pages ---------------- */
 body.logo-stage-page {
   background: #000000;
 }
@@ -1470,7 +1439,6 @@ body.logo-stage-page {
   animation: svcFadeUp .65s var(--ease) .06s both;
 }
 
-/* Clean matte dark translucent cards across all inner pages */
 .logo-stage-page .product-card,
 .logo-stage-page .industry-card,
 .logo-stage-page .panel,
@@ -1527,6 +1495,110 @@ body.logo-stage-page {
   background: rgba(255, 121, 0, .18);
   border-color: var(--hot);
   color: #ffffff;
+}
+.logo-stage-page .form-panel {
+  background: rgba(12, 12, 16, .88);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 4px;
+  padding: clamp(26px, 4vw, 46px);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .55);
+}
+.logo-stage-page .form-panel h2 {
+  color: #ffffff;
+}
+.logo-stage-page .form-intro {
+  color: var(--silver);
+  margin-bottom: 26px;
+}
+.logo-stage-page .lab {
+  color: #f0f2f7;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.logo-stage-page .inp {
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 3px;
+  color: #ffffff;
+  padding: 12px 15px;
+  min-height: 50px;
+  transition: border-color .22s var(--ease), background .22s var(--ease), box-shadow .22s var(--ease);
+}
+.logo-stage-page .inp::placeholder {
+  color: rgba(180, 188, 200, .55);
+  opacity: 1;
+}
+.logo-stage-page select.inp {
+  appearance: none;
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23FF7900' stroke-width='2'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  cursor: pointer;
+}
+.logo-stage-page select.inp option {
+  background: #101015;
+  color: #ffffff;
+}
+.logo-stage-page .inp:hover {
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(255, 255, 255, .28);
+}
+.logo-stage-page .inp:focus {
+  outline: none;
+  border-color: var(--hot);
+  background: rgba(255, 121, 0, .06);
+  box-shadow: 0 0 0 3px rgba(255, 121, 0, .18);
+}
+.logo-stage-page .inp[aria-invalid="true"] {
+  border-color: #ff6b4a;
+  background: rgba(255, 90, 60, .09);
+}
+.logo-stage-page .field-hint {
+  color: rgba(180, 188, 200, .72);
+}
+.logo-stage-page .chk {
+  color: var(--silver);
+}
+.logo-stage-page .chk a {
+  color: #ffffff;
+  text-decoration-color: var(--hot);
+}
+.logo-stage-page .chk i {
+  background: rgba(255, 255, 255, .05);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .36);
+  border-radius: 3px;
+}
+.logo-stage-page .chk input:checked + i {
+  background: rgba(255, 121, 0, .2);
+  box-shadow: inset 0 0 0 1.5px var(--hot);
+}
+.logo-stage-page .chk i::after {
+  background: var(--hot);
+}
+.logo-stage-page .e {
+  color: #ff7a5c;
+}
+.logo-stage-page .err {
+  background: rgba(179, 36, 10, .22);
+  border: 1px solid #ff6b4a;
+  color: #ffd9d0;
+  border-radius: 3px;
+}
+.logo-stage-page .contact-aside .contact-block {
+  background: rgba(12, 12, 16, .84);
+  border: 1px solid rgba(255, 255, 255, .10);
+  backdrop-filter: blur(8px);
+  padding: 22px 24px;
+  border-radius: 4px;
+}
+.logo-stage-page .contact-aside .contact-block h3 {
+  color: #ffffff;
+}
+.logo-stage-page .contact-aside .contact-block p {
+  color: var(--silver);
 }
 
 .services-page .svc-hero {
@@ -1647,7 +1719,6 @@ body.logo-stage-page {
   to { opacity: 1; transform: none; }
 }
 
-/* ---------------- Responsive Breakpoints ---------------- */
 @media (max-width: 1080px) {
   .nav-links { display: none; }
   .menu-toggle { display: inline-flex; }

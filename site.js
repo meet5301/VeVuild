@@ -1,14 +1,9 @@
-/* VeVuild Technologies — Shared Site Script
-   Navigation drawer, active link state, scroll reveals, data-driven Careers/Insights,
-   legal mobile TOC state, and accessible form validation + submission stub. */
-
 (() => {
-  const FORM_ENDPOINT = ""; // TODO: Set production form endpoint (e.g. Formspree or serverless API)
+  const FORM_ENDPOINT = "";
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-  /* 1. Active navigation link state */
   const rawFile = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const activeFile = rawFile === 'insight-article.html' ? 'insights.html' : rawFile;
   $$('.nav-links a, .mobile-drawer a').forEach((link) => {
@@ -19,7 +14,6 @@
     }
   });
 
-  /* 2. Mobile hamburger menu */
   const toggle = $('#menu-toggle');
   const drawer = $('#mobile-drawer');
   if (toggle && drawer) {
@@ -52,7 +46,6 @@
     });
   }
 
-  /* 3. Legal TOC collapsible default on mobile */
   const legalToc = $('.legal-toc');
   if (legalToc && legalToc.tagName === 'DETAILS') {
     const syncToc = () => {
@@ -61,7 +54,6 @@
     syncToc();
   }
 
-  /* 4. Data-driven Careers roles (update this array to add/edit roles) */
   const CAREER_ROLES = [
     {
       id: 'ai-ml-engineer',
@@ -204,7 +196,6 @@
     roleSelectEl.innerHTML = `<option value="">Select a role</option>${roleOptions}<option value="General / Spontaneous Application">General / Spontaneous Application</option>`;
   }
 
-  /* 5. Data-driven Insights / Blog articles (Founder-approved articles go here) */
   const INSIGHT_ARTICLES = [
     {
       id: 'draft-ai-automation-readiness',
@@ -323,11 +314,10 @@
     }
   }
 
-  /* 6. Accessible Form Validation & Submission Stub (Contact & Careers) */
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   async function submitToEndpoint(payload) {
-    // TODO: Connect FORM_ENDPOINT to Formspree, Web3Forms, or VeVuild serverless backend
+
     if (FORM_ENDPOINT) {
       const response = await fetch(FORM_ENDPOINT, {
         method: 'POST',
@@ -384,7 +374,6 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      // Honeypot check: ignore automated spam silently
       const hp = $('.hp-field', form);
       if (hp && hp.value.trim() !== '') return;
 
@@ -446,7 +435,6 @@
     });
   }
 
-  /* Contact Us form */
   wireForm({
     formSelector: '#contact-form',
     summarySelector: '#sum',
@@ -477,7 +465,6 @@
     `
   });
 
-  /* Careers application form */
   wireForm({
     formSelector: '#career-form',
     summarySelector: '#c-sum',
@@ -519,7 +506,6 @@
     `
   });
 
-  /* Careers CV file listener clears CV link error when a file is chosen */
   const cvFileEl = $('#c-cv-file');
   if (cvFileEl) {
     cvFileEl.addEventListener('change', () => {
@@ -541,7 +527,6 @@
       .replace(/'/g, '&#39;');
   }
 
-  /* 7. Lightweight scroll reveals */
   const reveals = $$('.reveal');
   if (reveals.length) {
     if (reducedMotion || !('IntersectionObserver' in window)) {

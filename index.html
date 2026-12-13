@@ -20,15 +20,13 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Mukta:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="style.css?v=12">
-  <script>
-    (function (d) {
+  <script>(function (d) {
       var r = matchMedia('(prefers-reduced-motion: reduce)').matches;
       var g = false;
       try { g = !!document.createElement('canvas').getContext('webgl2'); } catch (e) { }
       d.classList.add('js');
       if (g) d.classList.add('gl');
-    })(document.documentElement);
-  </script>
+    })(document.documentElement);</script>
   <script
     type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 </head>
@@ -38,7 +36,7 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <!-- [PLACEHOLDER: replace wordmark/SVG mark with official VeVuild logo file] -->
+
       <a class="brand" href="index.html">
         <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
           <rect width="32" height="32" fill="#0a0a0a" stroke="#2a2a2a" stroke-width="1.5" />
@@ -81,7 +79,7 @@
   </header>
 
   <main id="main">
-    <!-- 1. Hero (scroll-driven WebGL point-cloud experience) -->
+
     <section class="flight" aria-label="VeVuild Technologies overview">
       <div class="stage">
         <div class="hero-fallback" aria-hidden="true"></div>
@@ -136,7 +134,6 @@
       </div>
     </section>
 
-    <!-- 2. Introduction -->
     <section class="sec-dark" aria-labelledby="intro-title">
       <div class="wrap intro-grid reveal">
         <div>
@@ -151,7 +148,6 @@
       </div>
     </section>
 
-    <!-- 3. Core Capabilities -->
     <section class="sec-surface" aria-labelledby="cap-title">
       <div class="wrap">
         <div class="sec-head reveal">
@@ -222,7 +218,6 @@
       </div>
     </section>
 
-    <!-- 4. Featured Technology Solutions (Placeholders) -->
     <section class="sec-light" aria-labelledby="prod-title">
       <div class="wrap">
         <div class="sec-head reveal">
@@ -268,7 +263,6 @@
       </div>
     </section>
 
-    <!-- 5. Why VeVuild -->
     <section class="why-band" aria-labelledby="why-title">
       <div class="wrap">
         <div class="reveal">
@@ -299,7 +293,6 @@
       </div>
     </section>
 
-    <!-- 6. Industries We Serve -->
     <section class="sec-dark" aria-labelledby="ind-title">
       <div class="wrap">
         <div class="sec-head reveal">
@@ -323,7 +316,6 @@
       </div>
     </section>
 
-    <!-- 7. Closing CTA -->
     <section class="cta-band" aria-labelledby="cta-title">
       <div class="wrap cta-inner reveal">
         <div>

@@ -1,5 +1,3 @@
-/* VeVuild — Pure-JS Point-Cloud World Globe */
-
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const GL = document.documentElement.classList.contains('gl');
@@ -11,9 +9,8 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isSmallScreen = innerWidth < 760 || (innerWidth / Math.max(1, innerHeight)) < .85;
 const isLowPower = innerWidth < 760 || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
 
-/* ---------------- World Geography: Simplified Continent & Island Polygons [lon, lat] ---------------- */
 const LAND_POLYS = [
-  // North America (Alaska, Canada, USA, Florida, Mexico, Yucatan, Central America)
+
   [[-168, 66], [-162, 70], [-156, 71.3], [-141, 70], [-133, 69], [-125, 70], [-110, 68], [-95, 68],
    [-92, 63], [-94, 59], [-88, 56], [-80, 52], [-78, 56], [-79, 62], [-66, 60], [-56, 52],
    [-60, 46], [-67, 45], [-70, 42], [-74, 40.5], [-76, 36], [-81, 31], [-80.2, 25.3], [-82.5, 27.5],
@@ -21,38 +18,38 @@ const LAND_POLYS = [
    [-83.5, 14.5], [-83, 10], [-78, 8.2], [-79.5, 9], [-85, 10.5], [-92, 14.5], [-100, 16.8], [-105.5, 20.5],
    [-109, 25], [-113.5, 31], [-110, 23], [-112, 25], [-117, 32.5], [-121, 35], [-124.5, 41], [-124, 48],
    [-130, 54], [-138, 59], [-148, 60], [-154, 57], [-162, 55], [-166, 60]],
-  // Canadian Arctic Archipelago (Baffin, Victoria, Ellesmere)
+
   [[-84, 73], [-72, 72], [-62, 66], [-66, 62], [-76, 64], [-82, 69]],
   [[-118, 73], [-104, 73], [-102, 69], [-115, 69]],
   [[-86, 82], [-64, 82], [-76, 76], [-88, 77]],
-  // Cuba & Hispaniola
+
   [[-84.8, 22], [-79, 23], [-74.3, 20.2], [-77.5, 19.9], [-82, 21.5]],
   [[-74.3, 19.8], [-68.4, 18.6], [-71.5, 17.8], [-74, 18.5]],
-  // Greenland
+
   [[-52, 60], [-54, 68], [-60, 76], [-48, 82], [-25, 83.2], [-18, 76], [-24, 70], [-36, 65], [-43, 60]],
-  // Iceland
+
   [[-24, 65.5], [-15, 66.2], [-13.6, 64.8], [-22.5, 63.8]],
-  // South America
+
   [[-78, 8.5], [-75, 11], [-70, 12], [-62, 10.5], [-52, 4.5], [-49, 0], [-42, -2.5], [-35, -6],
    [-38, -13], [-40, -21], [-48, -26], [-53, -34], [-58, -38], [-64, -41], [-67, -47], [-68.5, -54.8],
    [-73, -53], [-75, -46], [-72, -36], [-70.5, -24], [-71.5, -17], [-77.5, -12], [-81.2, -5], [-79.8, 1]],
-  // Great Britain & Ireland
+
   [[-5.5, 50.1], [-3, 51.3], [-4.8, 53], [-5, 55], [-5.8, 58.4], [-2, 57.7], [-1.5, 55], [1.7, 52.6], [1.3, 51.2]],
   [[-10.2, 51.8], [-9.5, 54.4], [-6.2, 55.2], [-6, 52.2]],
-  // Mainland Europe + Scandinavia (merges smoothly into Asia along ~60E)
+
   [[-9.3, 37], [-9, 43], [-2, 43.4], [-4.5, 48.4], [2, 51], [7, 54], [8.5, 57], [11, 55], [14, 54], [20, 55],
    [24, 59.5], [21, 63], [24, 65.8], [18, 63], [12, 58], [10.5, 59.5], [5.2, 60.5], [7, 63], [16, 69],
    [26, 71], [31, 70], [40, 67], [46, 68], [60, 69], [60, 44], [47, 45], [40, 43.5], [36, 46], [30, 46],
    [28, 41.5], [26, 40], [23, 38], [22, 37], [19.5, 40], [14, 45.5], [12.5, 44], [16, 41], [18.3, 40],
    [15.8, 38], [13.5, 41], [9.5, 44.3], [5, 43.3], [3.2, 42.3], [0, 38.5], [-5.5, 36.4]],
-  // Africa
+
   [[-6, 35.2], [3, 36.5], [10.8, 37], [11.5, 33], [20, 32.5], [25, 31.5], [32.5, 31.2], [35, 27],
    [38.5, 20], [43.4, 12.6], [51.3, 11.8], [48, 4], [41, -2], [40, -10], [40.5, -16], [35, -20],
    [32.5, -26], [28, -33], [20, -34.8], [18.3, -34], [15, -26], [12, -16], [13.2, -9], [9.5, -1],
    [9.2, 4], [4, 6.2], [-2, 5], [-8, 4.5], [-14, 9], [-17.5, 14.7], [-16, 21], [-12, 28], [-9.5, 32]],
-  // Madagascar
+
   [[49.3, -12.1], [50.4, -15.5], [47.5, -24.8], [44.2, -25.4], [43.3, -21.5], [46.5, -15.5]],
-  // Asia (Anatolia, Arabia, Iran, India, SE Asia, China, Korea, Siberia, Kamchatka)
+
   [[26.5, 40], [36, 41.5], [42, 41.5], [48, 43], [53, 46], [60, 44], [60, 69], [72, 72], [85, 73.5],
    [104, 77.5], [122, 73], [140, 72], [160, 70], [178, 66.5], [170, 61], [162, 59], [162, 55], [156.7, 51],
    [155, 57], [146, 59], [138, 56], [141, 52], [135, 44], [129.5, 41], [129, 35.2], [126.5, 35.2], [126, 38],
@@ -61,41 +58,39 @@ const LAND_POLYS = [
    [80.2, 13], [77.5, 8.1], [73, 17], [69, 22.5], [66.5, 25], [60, 25.3], [56.5, 26.5], [50, 29.8],
    [54, 24.5], [59.8, 22.5], [52, 15.5], [43.5, 12.6], [39, 21.5], [35, 29.5], [34.5, 32], [36, 36.8],
    [28, 36.5]],
-  // Sri Lanka
+
   [[79.8, 9.6], [81.8, 7.6], [80.6, 5.9], [79.8, 7.2]],
-  // Japan (Honshu/Kyushu/Shikoku + Hokkaido)
+
   [[130.5, 31.5], [133, 33.5], [136.5, 34.5], [140.8, 36], [141.5, 41], [139.8, 40], [136.8, 37], [132, 34.5]],
   [[140.5, 42], [142.5, 45.3], [145.5, 43.3], [142.8, 42]],
-  // Taiwan & Philippines
+
   [[120.2, 22], [121.8, 25.1], [121.4, 22.7]],
   [[120, 18.4], [122.4, 16.5], [124, 13], [126.4, 8], [124, 6], [122, 7], [122.5, 12], [120, 14.5]],
-  // Sumatra, Java, Borneo, Sulawesi, New Guinea
+
   [[95.3, 5.5], [99.5, 3], [105.8, -5.8], [103.5, -5], [97, 2]],
   [[105.5, -6.2], [114.4, -7.8], [114, -8.5], [106, -7.2]],
   [[109, 1.5], [117.5, 6.8], [118.8, 1], [116, -3.8], [111, -3.2]],
   [[119, 1.2], [125, 1.5], [122.5, -4.8], [119.5, -5.4]],
   [[131, -1.5], [141, -2.6], [150, -10.2], [143, -9], [138, -8], [133, -4]],
-  // Australia & Tasmania
+
   [[113.5, -22], [122, -17], [130, -12], [136, -12.2], [137, -15.5], [141, -16], [142.5, -10.8],
    [146, -18], [153.5, -27], [150.5, -35], [146, -38.8], [138.5, -35], [133, -32.2], [124, -33.8],
    [115.2, -34.2], [114, -27]],
   [[144.8, -41], [148.2, -41], [147.2, -43.5], [145.4, -43]],
-  // New Zealand (North & South Islands)
+
   [[172.8, -34.5], [178.4, -37.7], [175.3, -41.5], [174.2, -39]],
   [[174, -41], [171, -44.5], [167, -46.4], [168.5, -44], [172.5, -41.2]],
-  // Antarctica (polar ring with Weddell & Ross indents + Antarctic Peninsula)
+
   [[-180, -78], [-150, -77], [-120, -74], [-90, -73], [-64, -64], [-58, -63.5], [-60, -72], [-40, -76],
    [-15, -71], [20, -70], [60, -68], [100, -67], [140, -67], [168, -71], [166, -77], [180, -78],
    [180, -90], [-180, -90]]
 ];
 
-// Water cutouts (Black Sea & Caspian Sea) for crisp Eurasia coastline
 const WATER_POLYS = [
   [[28, 41.5], [28.5, 45.8], [33.5, 46.2], [39, 45], [41.5, 41.8], [36, 41.4]],
   [[47, 45.5], [51, 46.8], [54, 43], [53.5, 37.5], [49, 37.2], [48.5, 41.5]]
 ];
 
-// Build fast 0.5-deg land lookup raster (720 x 360) via scanline intersection in ~5ms
 const GRID_W = 720, GRID_H = 360;
 const LAND_GRID = (() => {
   const g = new Uint8Array(GRID_W * GRID_H);
@@ -141,7 +136,6 @@ const isLand = (latDeg, lonDeg) => {
   return LAND_GRID[gy * GRID_W + gx] === 1;
 };
 
-// ~40 major world cities [lon, lat]
 const CITIES = [
   [-74.0, 40.7], [-118.2, 34.0], [-87.6, 41.9], [-99.1, 19.4], [-122.4, 37.8], [-79.4, 43.7], [-80.2, 25.8],
   [-46.6, -23.5], [-58.4, -34.6], [-74.1, 4.7], [-77.0, -12.0], [-70.7, -33.4],
@@ -152,7 +146,6 @@ const CITIES = [
   [114.2, 22.3], [121.5, 31.2], [116.4, 39.9], [127.0, 37.6], [139.7, 35.7], [151.2, -33.9], [145.0, -37.8], [174.8, -36.8]
 ];
 
-// ~25 glowing great-circle arcs connecting city indices
 const ARC_PAIRS = [
   [0, 12], [0, 13], [0, 7], [0, 4], [1, 41], [1, 3], [3, 9], [7, 8], [7, 15], [7, 22],
   [12, 13], [12, 27], [13, 19], [13, 21], [19, 39], [20, 27], [21, 23], [23, 24],
@@ -172,7 +165,7 @@ function buildGlobeData(small) {
   const maxPts = small ? 210000 : 350000;
   const pos = new Float32Array(maxPts * 3);
   const nrm = new Float32Array(maxPts * 3);
-  // dat: [kind, intensity, random], aux: [paramA (arcU/ringId/lat), paramB (phase/angle), paramC]
+
   const dat = new Float32Array(maxPts * 3);
   const aux = new Float32Array(maxPts * 3);
   let count = 0;
@@ -189,7 +182,6 @@ function buildGlobeData(small) {
     count++;
   };
 
-  // 1. Fibonacci sphere (260k desktop / 156k mobile), tiny jitter; land=white dense, ocean=orange 1-in-4 sparse
   const golden = Math.PI * (3 - Math.sqrt(5));
   for (let i = 0; i < fibTotal; i++) {
     const yN = 1 - (i / (fibTotal - 1)) * 2;
@@ -200,13 +192,12 @@ function buildGlobeData(small) {
     const lat = Math.asin(clamp(yN, -1, 1)) / D2R;
     const lon = Math.atan2(xN, zN) / D2R;
     const land = isLand(lat, lon);
-    if (!land && (i % 4) !== 0) continue; // ~1 of 4 ocean points drawn
+    if (!land && (i % 4) !== 0) continue;
     const jx = (rnd() - .5) * .11, jy = (rnd() - .5) * .11, jz = (rnd() - .5) * .11;
     const it = land ? (.72 + .28 * rnd()) : (.20 + .22 * rnd());
     pushPt(xN * R + jx, yN * R + jy, zN * R + jz, xN, yN, zN, land ? 0 : 1, it, lat, lon, 0);
   }
 
-  // 2. Thin orange Fresnel atmosphere halo shell (kind = 5)
   const haloPts = small ? 2400 : 4000;
   for (let i = 0; i < haloPts; i++) {
     const yN = 1 - (i / (haloPts - 1)) * 2;
@@ -218,7 +209,6 @@ function buildGlobeData(small) {
     pushPt(xN * rH, yN * rH, zN * rH, xN, yN, zN, 5, .75 + .25 * rnd(), 0, 0, 0);
   }
 
-  // 3. Faint lat / lon grid every 30 deg (kind = 4)
   const gridStep = small ? 2.2 : 1.4;
   for (let lat = -60; lat <= 60; lat += 30) {
     for (let lon = -180; lon < 180; lon += gridStep) {
@@ -235,18 +225,17 @@ function buildGlobeData(small) {
     }
   }
 
-  // 4. ~40 City hot-spots: bright orange core + expanding surface ring dots (kind = 2)
   const ringDots = small ? 18 : 28;
   for (let ci = 0; ci < CITIES.length; ci++) {
     const [lon, lat] = CITIES[ci];
     const [cx, cy, cz] = llToVec(lon, lat, R + .12);
     const l = Math.hypot(cx, cy, cz) || 1;
     const nx = cx / l, ny = cy / l, nz = cz / l;
-    // City core cluster
+
     for (let k = 0; k < 5; k++) {
       pushPt(cx + (rnd() - .5) * .08, cy + (rnd() - .5) * .08, cz + (rnd() - .5) * .08, nx, ny, nz, 2, 1.0, 0, ci / CITIES.length, 0);
     }
-    // Tangent frame for expanding surface ring
+
     let ux = Math.abs(ny) < .9 ? -nz : 0, uy = Math.abs(ny) < .9 ? 0 : -nz, uz = Math.abs(ny) < .9 ? nx : ny;
     const ul = Math.hypot(ux, uy, uz) || 1; ux /= ul; uy /= ul; uz /= ul;
     const vx = ny * uz - nz * uy, vy = nz * ux - nx * uz, vz = nx * uy - ny * ux;
@@ -254,13 +243,11 @@ function buildGlobeData(small) {
       const ang = (ri / ringDots) * Math.PI * 2;
       const ca = Math.cos(ang), sa = Math.sin(ang);
       const tx = ux * ca + vx * sa, ty = uy * ca + vy * sa, tz = uz * ca + vz * sa;
-      // Store tangent direction in nrm? No, store city base in pos, tangent offset encoded in aux: wait ->
-      // Put base point at city center and store tangent angle + city phase; shader lifts onto sphere!
+
       pushPt(cx + tx * .01, cy + ty * .01, cz + tz * .01, nx, ny, nz, 2, .85, 1.0, ci * .37, ang);
     }
   }
 
-  // 5. ~25 Glowing great-circle arcs + traveling orange packets (kind = 3)
   const arcSamples = small ? 105 : 170;
   for (let ai = 0; ai < ARC_PAIRS.length; ai++) {
     const [i0, i1] = ARC_PAIRS[ai];
@@ -284,7 +271,6 @@ function buildGlobeData(small) {
     }
   }
 
-  // 6. 2 Thin tilted orbit rings + tiny white satellites (kind = 6)
   const orbits = [
     { r: 23.4, tiltX: .54, tiltZ: .22, spd: .28, count: small ? 560 : 920 },
     { r: 25.0, tiltX: -.42, tiltZ: -.31, spd: -.21, count: small ? 560 : 920 }
@@ -304,7 +290,7 @@ function buildGlobeData(small) {
       const l = Math.hypot(ox, oy, oz) || 1;
       pushPt(ox, oy, oz, ox / l, oy / l, oz / l, 6, .42, oi, ang, 0);
     }
-    // 2 tiny white satellites per orbit ring (clustered bright white dots)
+
     for (let si = 0; si < 2; si++) {
       const baseAng = si * Math.PI + oi * .9;
       for (let m = 0; m < 18; m++) {
@@ -325,7 +311,6 @@ function buildGlobeData(small) {
   };
 }
 
-// Export helper check in Node or run in browser
 if (typeof document !== 'undefined') {
   (GL ? initHero().catch((err) => {
     console.error('Hero init error:', err);
@@ -402,7 +387,6 @@ async function initHero() {
       vec3 n=normalize(nrm);
       vSt=vec3(1.,0.,0.);
 
-      // Orbit ring satellites travel slowly along tilted orbits
       if(kind>5.5&&aux.z>.5){
         float spd=(aux.x<.5?.13:-.10);
         float tx=(aux.x<.5?.54:-.42),tz=(aux.x<.5?.22:-.31);
@@ -414,7 +398,6 @@ async function initHero() {
         n=normalize(p);
       }
 
-      // Expanding surface ring for city hotspots (slow gentle pulse)
       float cityRingA=1.;
       if(kind>1.5&&kind<2.5&&aux.x>.5){
         float phase=fract(time*.24+aux.y);
@@ -427,11 +410,9 @@ async function initHero() {
         cityRingA=(1.-phase)*.9;
       }
 
-      // Always-on subtle dot shimmer (slow & calm, skipped in reduced motion)
       float shimmer=reduced>.5?1.:(1.+.06*sin(time*1.0+r*62.8));
       p+=n*(.02*sin(time*.8+r*43.1)*(1.-reduced));
 
-      // 1. INTRO: Slow cosmic 3D spiral tornado & gentle energy waves, then implodes into the globe!
       float introVis=1.;
       float introScanHit=0.;
       float introEnergy=0.;
@@ -444,7 +425,7 @@ async function initHero() {
         float radV=(10.+r*46.+sin(time*1.9+r*14.)*5.)*preChaos;
         float angV=arm+r*8.2+time*(1.15+(1.-r)*.95)+icurl.x*.65;
         vec3 helix=vec3(cos(angV)*radV,(r-.5)*32.+sin(angV*2.+time*1.3)*7.5+icurl.y*6.5,sin(angV)*radV);
-        // Expanding spherical energy waves during pre-globe storm
+
         float swWave=sin(r*18.-time*4.2);
         helix+=normalize(helix+vec3(.001))*(swWave*4.5*preChaos)+icurl*(9.5*preChaos);
         float rip=sin(r*18.-snapT*10.)*1.9*(1.-tPt)*sin(tPt*3.14159);
@@ -455,7 +436,7 @@ async function initHero() {
           introVis*=mix(.35,1.,smoothstep(cityOrd*.55,cityOrd*.55+.3,snapT));
         }
         introEnergy=pow(max(0.,swWave),3.)*preChaos;
-        // Dual circling orange scan waves as globe forms
+
         float scanLon=-3.14159+snapT*6.28318;
         float ptLon=atan(n.x,n.z);
         float dLon=abs(atan(sin(ptLon-scanLon),cos(ptLon-scanLon)));
@@ -467,7 +448,6 @@ async function initHero() {
         vSt=vec3(stDir,clamp((1.-tPt)*(.65+preChaos*.45),0.,1.15));
       }
 
-      // 2. SHOCKWAVE RINGS + HORIZONTAL MOTION STREAKS
       float shockHit=0.;
       if(shock>.001){
         vec3 shockOrig=normalize(vec3(.52,.48,.71));
@@ -483,7 +463,6 @@ async function initHero() {
         vSt=vec3(vec2(sign(move),0.),min(.95,abs(move)*.95));
       }
 
-      // 3. SHATTER / EXPLODE BETWEEN SIDES: slow floating curl-noise vortex ring + tangential streaks
       float blastGlow=0.;
       float reformVis=1.;
       float reformEdge=0.;
@@ -509,7 +488,6 @@ async function initHero() {
         reformEdge=(eqMask*(1.-eqMask)*4.0)*(1.-smoothstep(.65,.95,blast));
       }
 
-      // 4. THIRD MOVE: digital glitch + vertical scanner beam + data packet rain (calmer speed)
       float glitchFlash=0.;
       float scanBeam=0.;
       float rainDrop=0.;
@@ -523,7 +501,7 @@ async function initHero() {
           p.x+=jump*.75*glitch;
           glitchFlash=glitch;
         }
-        // Small data packets raining down onto surface
+
         if(r>.945){
           float fall=fract(time*.65+r*37.);
           p+=n*((1.-fall)*9.5*glitch);
@@ -544,7 +522,6 @@ async function initHero() {
       float ndv=max(0.,dot(wN,viewDir));
       float fresnel=pow(1.-ndv,3.2);
 
-      // Depth of field: front hemisphere brighter & crisper, back hemisphere dimmer & smaller
       float depthFactor=clamp((camDist+20.-(-mv.z))/40.,0.,1.);
       float backDim=mix(.16,1.,smoothstep(.0,.72,depthFactor));
       float edgeFade=smoothstep(.0,.18,ndv+.06);
@@ -556,25 +533,25 @@ async function initHero() {
       float sz=1.;
 
       if(kind<.5){
-        // LAND: dense fine crisp WHITE pinpoints + orange rim/effects
+
         col=mix(WHITE,ORANGE,clamp(fresnel*.55+introEnergy*.95+introScanHit*.85+shockHit*.9+reformEdge*.9+scanBeam*.9+blastGlow*.42,0.,1.));
         alpha=it*backDim*mix(.45,1.,edgeFade)*shimmer*reformVis;
         if(glitchFlash>.05)alpha*=mix(.35,1.25,step(.5,fract(time*10.+r*19.)));
         sz=(1.85+r*.85)*mix(.60,1.12,depthFactor)*(1.+introEnergy*.55+blastGlow*.38+scanBeam*.35+shockHit*.3);
       }else if(kind<1.5){
-        // OCEAN: sparse fine dim ORANGE
+
         col=ORANGE;
         alpha=it*.52*backDim*edgeFade*shimmer;
         alpha=max(alpha,introEnergy*.85+shockHit*.65+scanBeam*.45+introScanHit*.5);
         sz=(1.10+.50*r)*mix(.55,.95,depthFactor)*(1.+introEnergy*.45+shockHit*.35);
       }else if(kind<2.5){
-        // CITY HOTSPOTS + expanding rings: glowing ORANGE pinpoints
+
         float pulse=.78+.25*sin(time*1.5+aux.y*12.)+endPulse*.35*sin(time*2.2);
         col=mix(ORANGE,WHITE,aux.x<.5?clamp(.45*pulse+endPulse*.3,0.,1.):.15);
         alpha=(aux.x<.5?1.:cityRingA)*backDim*pulse;
         sz=(aux.x<.5?(2.7+r*.9):(1.45+.45*r))*mix(.65,1.15,depthFactor)*(1.+endPulse*.35);
       }else if(kind<3.5){
-        // ARCS & slow traveling orange packets
+
         float arcIdx=aux.y;
         float arcReveal=smoothstep(arcIdx*.7,arcIdx*.7+.2,arcDraw);
         float pktSpd=.14+shock*.18;
@@ -586,18 +563,18 @@ async function initHero() {
         alpha=(.26*breath+pkt*.95)*mix(.28,1.,depthFactor)*arcReveal;
         sz=(1.25+pkt*1.85)*mix(.65,1.15,depthFactor);
       }else if(kind<4.5){
-        // LAT/LON GRID: fine faint white normally, lights up vibrant ORANGE when grid > 0
+
         col=mix(WHITE,ORANGE,grid);
         alpha=mix(.20,.82,grid)*backDim*edgeFade;
         alpha=max(alpha,scanBeam*.65);
         sz=mix(1.05,1.65,grid)*mix(.6,1.,depthFactor);
       }else if(kind<5.5){
-        // ORANGE ATMOSPHERE HALO
+
         col=ORANGE;
         alpha=pow(1.-ndv,2.6)*(.72+shockHit*.4+blastGlow*.3);
         sz=1.85+r*.65;
       }else{
-        // TILTED ORBIT RINGS + WHITE SATELLITES
+
         float isSat=step(.5,aux.z);
         col=mix(WHITE,ORANGE,scanBeam*.7);
         alpha=isSat>.5?((.95+spin*.2)*mix(.45,1.,depthFactor)):((.26+spin*.14)*mix(.25,.95,depthFactor));
@@ -636,7 +613,6 @@ async function initHero() {
   const globePts = new T.Points(g, m);
   globePts.frustumCulled = false;
 
-  // Pivot group applies 23-degree axis tilt; inner globePts spins around its tilted Y axis
   const globeGroup = new T.Group();
   globeGroup.rotation.z = 23 * D2R;
   globeGroup.add(globePts);
@@ -683,21 +659,19 @@ async function initHero() {
   ].filter(([el]) => el);
   const b0 = $('.b0');
 
-  // Choreography keyframes: [p, offsetX, offsetY, dist, yawExtra, tiltExtra, scale]
-  // Bigger globe (dist ~96, scale 1.06) positioned at +/-0.19 so outer edge keeps breathing room while inner edge meets the expanded text headings
   const K = [
-    [0.00, -0.19, 0.00,  96,  0.00,  0.00, 1.06], // Start: BIGGER globe on RIGHT, b0 typography reaches over inner edge
+    [0.00, -0.19, 0.00,  96,  0.00,  0.00, 1.06],
     [0.09, -0.19, 0.00,  96, -0.08,  0.00, 1.06],
-    [0.12, -0.16, 0.00,  98, -0.20,  0.03, 1.04], // Slow shatter starts, then drifts smoothly ->
-    [0.25, +0.19, 0.00,  98, -1.15, +0.09, 1.07], // Re-formed BIGGER on LEFT, b1 overlaps edge on RIGHT
+    [0.12, -0.16, 0.00,  98, -0.20,  0.03, 1.04],
+    [0.25, +0.19, 0.00,  98, -1.15, +0.09, 1.07],
     [0.30, +0.19, 0.00,  98, -1.30, +0.04, 1.06],
-    [0.33, +0.16, 0.00, 100, -1.45, -0.02, 1.04], // Slow vortex shatter, then drifts smoothly ->
-    [0.46, -0.19, 0.00,  96, -2.45, -0.09, 1.07], // Re-formed BIGGER on RIGHT, b2 overlaps edge on LEFT
+    [0.33, +0.16, 0.00, 100, -1.45, -0.02, 1.04],
+    [0.46, -0.19, 0.00,  96, -2.45, -0.09, 1.07],
     [0.50, -0.19, 0.00,  96, -2.60, -0.03, 1.06],
-    [0.53, -0.16, 0.00,  98, -2.75, +0.02, 1.04], // Slow digital shatter + scan, then drifts smoothly ->
-    [0.66, +0.19, 0.00,  96, -3.65, +0.09, 1.07], // Re-formed BIGGER on LEFT, b3 overlaps edge on RIGHT
+    [0.53, -0.16, 0.00,  98, -2.75, +0.02, 1.04],
+    [0.66, +0.19, 0.00,  96, -3.65, +0.09, 1.07],
     [0.73, +0.19, 0.00, 100, -3.85, +0.03, 1.05],
-    [0.88, -0.06, 0.00, 114, -4.45,  0.00, 1.02], // Settle gently toward center-right
+    [0.88, -0.06, 0.00, 114, -4.45,  0.00, 1.02],
     [1.00, -0.05, 0.00, 122, -4.70,  0.00, 1.00]
   ];
   const KP = [
@@ -720,7 +694,7 @@ async function initHero() {
     const t = sm(clamp((pv - a[0]) / ((b[0] - a[0]) || 1)));
     const out = [];
     for (let k = 1; k < a.length; k++) out.push(a[k] + (b[k] - a[k]) * t);
-    return out; // [offX, offY, dist, yawExtra, tiltExtra, scale]
+    return out;
   };
 
   const bell = (v, a, b) => (v > a && v < b ? Math.sin(Math.PI * clamp((v - a) / (b - a))) : 0);
@@ -742,12 +716,10 @@ async function initHero() {
     const isPort = asp < .85;
     const [offX, offY, baseDist, yawExtra, tiltExtra, gScale] = sampleKeys(isPort ? KP : K, p);
 
-    // Travel velocity for gentle extra spin + motion streak
     const velX = dt > 1e-4 ? (offX - prevOffsetX) / dt : 0;
     prevOffsetX = offX;
     smoothMove += (clamp(velX * .38, -1, 1) - smoothMove) * (1 - Math.exp(-dt * 4.5));
 
-    // Uniforms driven slowly & smoothly by time and scroll progress p (suppressed if prefers-reduced-motion)
     U.time.value = time;
     if (reducedMotion) {
       U.intro.value = 1;
@@ -782,7 +754,6 @@ async function initHero() {
       U.endPulse.value = seg(p, .76, .94);
     }
 
-    // Slow constant self-rotation (~1 turn per 110s) + scroll turn + gentle mouse parallax + alive scale
     spinAccum += dt * (Math.PI * 2 / 110);
     globePts.rotation.y = -.35 + spinAccum + yawExtra;
     globeGroup.rotation.x = my * .14 + (reducedMotion ? 0 : tiltExtra * .5);
@@ -800,7 +771,6 @@ async function initHero() {
     cam.updateProjectionMatrix();
     R3.render(sc, cam);
 
-    // Opposite-side text beats driven smoothly by p
     if (b0) {
       b0.style.transform = `translateY(${-seg(p, .03, .14) * 42}vh)`;
       b0.style.opacity = 1 - seg(p, .04, .11);

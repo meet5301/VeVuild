@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Mukta:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <script>document.documentElement.classList.add('js');</script>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 </head>
@@ -23,7 +23,7 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <!-- [PLACEHOLDER: replace wordmark/SVG mark with official VeVuild logo file] -->
+
       <a class="brand" href="index.html">
         <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
           <rect width="32" height="32" fill="#0a0a0a" stroke="#2a2a2a" stroke-width="1.5"/>
@@ -91,13 +91,13 @@
               <div class="form-cols">
                 <div class="f">
                   <label class="lab" for="f-name">Name *</label>
-                  <input class="inp" id="f-name" name="name" type="text" autocomplete="name" aria-describedby="e-f-name" required>
+                  <input class="inp" id="f-name" name="name" type="text" autocomplete="name" placeholder="Your full name" aria-describedby="e-f-name" required>
                   <p class="e" id="e-f-name" aria-live="polite"></p>
                 </div>
 
                 <div class="f">
                   <label class="lab" for="f-email">Work Email *</label>
-                  <input class="inp" id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-f-email" required>
+                  <input class="inp" id="f-email" name="email" type="email" autocomplete="email" placeholder="name@company.com" aria-describedby="e-f-email" required>
                   <p class="e" id="e-f-email" aria-live="polite"></p>
                 </div>
               </div>
@@ -105,7 +105,7 @@
               <div class="form-cols">
                 <div class="f">
                   <label class="lab" for="f-company">Company *</label>
-                  <input class="inp" id="f-company" name="company" type="text" autocomplete="organization" aria-describedby="e-f-company" required>
+                  <input class="inp" id="f-company" name="company" type="text" autocomplete="organization" placeholder="Company or organization name" aria-describedby="e-f-company" required>
                   <p class="e" id="e-f-company" aria-live="polite"></p>
                 </div>
 
@@ -124,7 +124,7 @@
 
               <div class="f">
                 <label class="lab" for="f-msg">Message *</label>
-                <textarea class="inp" id="f-msg" name="message" aria-describedby="e-f-msg" required></textarea>
+                <textarea class="inp" id="f-msg" name="message" placeholder="Tell us about your project scope, timeline, or how our team can help..." aria-describedby="e-f-msg" required></textarea>
                 <p class="e" id="e-f-msg" aria-live="polite"></p>
               </div>
 
