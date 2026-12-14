@@ -1,5 +1,3 @@
-import { headers } from "next/headers";
-import Script from "next/script";
 import { B612, Mukta } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -66,10 +64,7 @@ const EARLY_BODY_SCRIPT = `(function(b){
   if(m[p])b.setAttribute('data-logo',m[p]);else b.removeAttribute('data-logo');
 })(document.body);`;
 
-export default async function RootLayout({ children }) {
-  const reqHeaders = await headers();
-  const nonce = reqHeaders.get("x-nonce") || undefined;
-
+export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
@@ -77,13 +72,12 @@ export default async function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <head>
-        <Script id="early-gl" strategy="beforeInteractive" nonce={nonce}>
-          {EARLY_GL_SCRIPT}
-        </Script>
+        <script
+          dangerouslySetInnerHTML={{ __html: EARLY_GL_SCRIPT }}
+        />
       </head>
       <body suppressHydrationWarning>
         <script
-          nonce={nonce}
           dangerouslySetInnerHTML={{ __html: EARLY_BODY_SCRIPT }}
         />
         <SkipLink />

@@ -1,6 +1,6 @@
 import LogoStage from "@/components/LogoStage";
 import ContactForm from "@/components/ContactForm";
-import { CONTACT_ASIDE, CONTACT_HERO } from "@/data/legal";
+import { CONTACT_ASIDE, CONTACT_ENQUIRY_OPTIONS, CONTACT_HERO } from "@/data/legal";
 
 export const metadata = {
   title: "Contact Us — VeVuild Technologies",
@@ -30,7 +30,7 @@ export default function ContactPage() {
 
       <section className="sec-dark" aria-labelledby="enquiry-heading">
         <div className="wrap contact-grid">
-          <ContactForm />
+          <ContactForm enquiryOptions={CONTACT_ENQUIRY_OPTIONS} />
 
           <aside
             className="contact-aside reveal"

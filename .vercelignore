@@ -1,0 +1,35 @@
+# Exclude non-production files from Vercel deployments
+legacy/
+docs/
+scripts/loadtest.k6.js
+lib/anim/*.src.js
+.git/
+.github/
+.env
+.env.*
+!.env.example
+*.bak
+*.backup
+*.orig
+*.map
+playwright-report/
+test-results/
+README.md
+
+# Root legacy duplicates (served cleanly via Next.js routes/redirects)
+404.html
+about.html
+careers.html
+contact.html
+index.html
+industries.html
+insight-article.html
+insights.html
+privacy.html
+products.html
+services.html
+terms.html
+hero.js
+logo-stage.js
+site.js
+style.css

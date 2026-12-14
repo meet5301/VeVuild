@@ -4,7 +4,11 @@ import { isOriginAllowed } from "@/lib/security/origin";
 import { checkRateLimit, getClientIp } from "@/lib/security/rateLimit";
 import { verifyTurnstileToken } from "@/lib/security/turnstile";
 import { validateCvUpload } from "@/lib/security/cvFile";
-import { buildHtmlRows, sendEmail } from "@/lib/security/mailer";
+import {
+  buildHtmlRows,
+  deliverOrQueueEmail,
+  isLoadTestMockRequest,
+} from "@/lib/security/mailer";
 import {
   EMAIL_RE,
   cleanMultiLine,
@@ -13,7 +17,7 @@ import {
   validateHttpsUrl,
 } from "@/lib/security/sanitize";
 
-const MAX_REQUEST_BYTES = 5 * 1024 * 1024;
+const MAX_REQUEST_BYTES = 4 * 1024 * 1024;
 const ALLOWED_KEYS = new Set([
   "name",
   "email",
@@ -51,7 +55,7 @@ export async function POST(request) {
 
   const contentLength = Number(request.headers.get("content-length") || "0");
   if (Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BYTES) {
-    return jsonError(413, "Request payload exceeds the 5 MB limit.");
+    return jsonError(413, "Request payload exceeds the 4 MB limit.");
   }
 
   const rl = await checkRateLimit(request, "careers");
@@ -155,18 +159,21 @@ export async function POST(request) {
     return jsonError(400, "Privacy Policy consent is required.");
   }
 
-  const turnstile = await verifyTurnstileToken(
-    formData.get("turnstileToken"),
-    getClientIp(request)
-  );
-  if (!turnstile.ok) {
-    if (turnstile.configMissing) {
-      return jsonError(
-        503,
-        "Application delivery is temporarily unavailable. Please email us directly."
-      );
+  const mockExternal = isLoadTestMockRequest(request);
+  if (!mockExternal) {
+    const turnstile = await verifyTurnstileToken(
+      formData.get("turnstileToken"),
+      getClientIp(request)
+    );
+    if (!turnstile.ok) {
+      if (turnstile.configMissing || turnstile.serviceUnavailable) {
+        return jsonError(
+          503,
+          "Application verification is temporarily unavailable. Please try again or email us directly."
+        );
+      }
+      return jsonError(400, "Verification check failed. Please try again.");
     }
-    return jsonError(400, "Verification check failed. Please try again.");
   }
 
   const subject = `VeVuild Career Application: ${role}`;
@@ -182,14 +189,17 @@ export async function POST(request) {
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n\n");
   const html = buildHtmlRows(rows);
 
-  const delivered = await sendEmail({
-    toEnvKey: "CAREERS_RECIPIENT_EMAIL",
-    replyToEmail: email,
-    subject,
-    text,
-    html,
-    attachments: validatedFile ? [validatedFile] : [],
-  });
+  const delivered = mockExternal
+    ? { ok: true, mocked: true }
+    : await deliverOrQueueEmail({
+        toEnvKey: "CAREERS_RECIPIENT_EMAIL",
+        replyToEmail: email,
+        subject,
+        text,
+        html,
+        attachments: validatedFile ? [validatedFile] : [],
+        requestOrigin: request.headers.get("origin") || "",
+      });
 
   if (!delivered.ok) {
     return jsonError(

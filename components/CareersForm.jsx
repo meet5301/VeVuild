@@ -1,11 +1,10 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState } from "react";
-import { CAREER_ROLES } from "@/data/careers";
 import TurnstileField from "@/components/TurnstileField";
 
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,63}$/;
-const MAX_CV_BYTES = 4 * 1024 * 1024;
+const MAX_CV_BYTES = Math.floor(3.5 * 1024 * 1024);
 const ALLOWED_CV_EXT = new Set(["pdf", "doc", "docx"]);
 
 const INITIAL_VALUES = {
@@ -53,7 +52,7 @@ async function submitApplication(formData) {
   return data;
 }
 
-export default function CareersForm() {
+export default function CareersForm({ roleTitles = [] }) {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
   const [touchedInvalid, setTouchedInvalid] = useState({});
@@ -111,7 +110,7 @@ export default function CareersForm() {
             return "CV file must be a PDF, DOC, or DOCX document.";
           }
           if (file.size <= 0 || file.size > MAX_CV_BYTES) {
-            return "CV file must be between 1 byte and 4 MB.";
+            return "CV file must be between 1 byte and 3.5 MB.";
           }
         }
         return trimmed || file
@@ -425,9 +424,9 @@ export default function CareersForm() {
                 }}
               >
                 <option value="">Select a role</option>
-                {CAREER_ROLES.map((r) => (
-                  <option key={r.id} value={r.title}>
-                    {r.title}
+                {roleTitles.map((title) => (
+                  <option key={title} value={title}>
+                    {title}
                   </option>
                 ))}
                 <option value="General / Spontaneous Application">

@@ -26,17 +26,80 @@ const SECURITY_HEADERS = [
   },
 ];
 
+const DEV_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
+  "img-src 'self' data:",
+  "connect-src 'self' https://challenges.cloudflare.com",
+  "frame-src https://challenges.cloudflare.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "frame-ancestors 'none'",
+  "form-action 'self'",
+].join("; ");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  productionBrowserSourceMaps: false,
+  compress: true,
+  compiler: {
+    removeConsole: true,
+  },
   outputFileTracingRoot: __dirname,
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   async headers() {
-    return [
+    const rules = [
       {
         source: "/:path*",
-        headers: SECURITY_HEADERS,
+        headers: [
+          ...SECURITY_HEADERS,
+          ...(process.env.NODE_ENV === "development"
+            ? [{ key: "Content-Security-Policy", value: DEV_CSP }]
+            : []),
+        ],
+      },
+      {
+        source: "/api/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-store, no-cache, must-revalidate",
+          },
+        ],
       },
     ];
+
+    const staticPages = [
+      "/",
+      "/about",
+      "/careers",
+      "/contact",
+      "/industries",
+      "/insight-article",
+      "/insights",
+      "/privacy",
+      "/products",
+      "/services",
+      "/terms",
+    ];
+    for (const route of staticPages) {
+      rules.push({
+        source: route,
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+          },
+        ],
+      });
+    }
+
+    return rules;
   },
   async redirects() {
     return [

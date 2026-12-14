@@ -3,7 +3,11 @@ import { CONTACT_ENQUIRY_OPTIONS } from "@/data/legal";
 import { isOriginAllowed } from "@/lib/security/origin";
 import { checkRateLimit, getClientIp } from "@/lib/security/rateLimit";
 import { verifyTurnstileToken } from "@/lib/security/turnstile";
-import { buildHtmlRows, sendEmail } from "@/lib/security/mailer";
+import {
+  buildHtmlRows,
+  deliverOrQueueEmail,
+  isLoadTestMockRequest,
+} from "@/lib/security/mailer";
 import {
   EMAIL_RE,
   cleanMultiLine,
@@ -119,18 +123,21 @@ export async function POST(request) {
     return jsonError(400, "Privacy Policy consent is required.");
   }
 
-  const turnstile = await verifyTurnstileToken(
-    body.turnstileToken,
-    getClientIp(request)
-  );
-  if (!turnstile.ok) {
-    if (turnstile.configMissing) {
-      return jsonError(
-        503,
-        "Form delivery is temporarily unavailable. Please email us directly."
-      );
+  const mockExternal = isLoadTestMockRequest(request);
+  if (!mockExternal) {
+    const turnstile = await verifyTurnstileToken(
+      body.turnstileToken,
+      getClientIp(request)
+    );
+    if (!turnstile.ok) {
+      if (turnstile.configMissing || turnstile.serviceUnavailable) {
+        return jsonError(
+          503,
+          "Form verification is temporarily unavailable. Please try again or email us directly."
+        );
+      }
+      return jsonError(400, "Verification check failed. Please try again.");
     }
-    return jsonError(400, "Verification check failed. Please try again.");
   }
 
   const subject = `VeVuild Website Enquiry: ${enquiryType}`;
@@ -144,13 +151,16 @@ export async function POST(request) {
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n\n");
   const html = buildHtmlRows(rows);
 
-  const delivered = await sendEmail({
-    toEnvKey: "CONTACT_RECIPIENT_EMAIL",
-    replyToEmail: email,
-    subject,
-    text,
-    html,
-  });
+  const delivered = mockExternal
+    ? { ok: true, mocked: true }
+    : await deliverOrQueueEmail({
+        toEnvKey: "CONTACT_RECIPIENT_EMAIL",
+        replyToEmail: email,
+        subject,
+        text,
+        html,
+        requestOrigin: request.headers.get("origin") || "",
+      });
 
   if (!delivered.ok) {
     return jsonError(

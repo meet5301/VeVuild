@@ -2,6 +2,7 @@ import LogoStage from "@/components/LogoStage";
 import RoleList from "@/components/RoleList";
 import CareersForm from "@/components/CareersForm";
 import {
+  CAREER_ROLES,
   CAREERS_HERO,
   CAREERS_OPENINGS,
   CAREERS_PROCESS,
@@ -93,7 +94,7 @@ export default function CareersPage() {
 
       <section className="sec-dark" id="apply" aria-labelledby="apply-title">
         <div className="wrap">
-          <CareersForm />
+          <CareersForm roleTitles={CAREER_ROLES.map((r) => r.title)} />
         </div>
       </section>
     </main>

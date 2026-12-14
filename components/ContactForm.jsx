@@ -1,7 +1,6 @@
 "use client";
 
 import { Fragment, useRef, useState } from "react";
-import { CONTACT_ENQUIRY_OPTIONS } from "@/data/legal";
 import TurnstileField from "@/components/TurnstileField";
 
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,63}$/;
@@ -82,7 +81,7 @@ async function submitContact(payload) {
   return data;
 }
 
-export default function ContactForm() {
+export default function ContactForm({ enquiryOptions = [] }) {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
   const [touchedInvalid, setTouchedInvalid] = useState({});
@@ -346,7 +345,7 @@ export default function ContactForm() {
                 }}
               >
                 <option value="">Select enquiry type</option>
-                {CONTACT_ENQUIRY_OPTIONS.map((opt) => (
+                {enquiryOptions.map((opt) => (
                   <option key={opt} value={opt}>
                     {opt}
                   </option>
